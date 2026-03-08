@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mini_contacts/feature/data/model/contact_model.dart';
 import 'package:mini_contacts/feature/screen/add_contact.dart';
+import 'package:mini_contacts/feature/service/contactStorage.dart';
 
 class ContactScreen extends StatefulWidget {
   const ContactScreen({super.key});
@@ -10,6 +11,15 @@ class ContactScreen extends StatefulWidget {
 }
 
 class _ContactScreenState extends State<ContactScreen> {
+  List<ContactModel> contact = [];
+  @override
+  void initState() {
+    super.initState();
+    loadData();
+  }
+  Future<void> loadData()async{
+    contact = await ContactStorage().index();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,9 +35,9 @@ class _ContactScreenState extends State<ContactScreen> {
         child: Icon(Icons.add, color: Colors.white),
       ),
       body: ListView.builder(
-        itemCount: contactList.length,
+        itemCount: contact.length,
         itemBuilder: (context, index) {
-          final data = contactList[index];
+          final data = contact[index];
 
           return Card(
             child: ListTile(

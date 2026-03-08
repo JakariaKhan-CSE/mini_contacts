@@ -38,4 +38,18 @@ class ContactStorage {
     // Store the updated list back in the database
     await storage.store('miniapp', 'contact', str);
   }
+  Future<void> delete(int index) async {
+    await storage.open('miniapp');
+    final response = await storage.getString('miniapp', 'contact') ?? '[]';
+    final List list = jsonDecode(response);
+
+    // Remove the item at the specified index
+    if (index >= 0 && index < list.length) {
+      list.removeAt(index);
+    }
+
+    // Save the updated list back to storage
+    final String updatedStr = jsonEncode(list);
+    await storage.store('miniapp', 'contact', updatedStr);
+  }
 }

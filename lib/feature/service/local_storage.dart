@@ -29,5 +29,6 @@ class LocalStorage {
     {
       print(e.toString());
     }
+    return null;
   }
 }
