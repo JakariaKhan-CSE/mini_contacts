@@ -2,7 +2,18 @@ class ContactModel {
   final String Name;
   final String phone;
   ContactModel({required this.Name, required this.phone});
+  factory ContactModel.fromMap(Map<String, dynamic> json)
+  {
+    return ContactModel(Name: json['name'], phone: json['phone']);
+  }
+  Map<String, dynamic> toMap(){
+    return {
+      "name": Name,
+      "phone": phone
+    };
+  }
 }
+
 
 List<ContactModel> contactList = [
   ContactModel(Name: "John Doe", phone: "+880 1711-111111"),
