@@ -19,6 +19,9 @@ class _ContactScreenState extends State<ContactScreen> {
   }
   Future<void> loadData()async{
     contact = await ContactStorage().index();
+    setState(() {
+      
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -50,6 +53,15 @@ class _ContactScreenState extends State<ContactScreen> {
               ),
               title: Text(data.Name),
               subtitle: Text(data.phone),
+              trailing: IconButton(onPressed: () async{
+
+                await ContactStorage().delete(index);
+
+                // 2. Update the UI list and refresh
+                setState(() {
+                  contact.removeAt(index);
+                });
+              }, icon: Icon(Icons.delete)),
             ),
           );
         },
