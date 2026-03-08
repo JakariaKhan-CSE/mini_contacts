@@ -37,34 +37,42 @@ class _ContactScreenState extends State<ContactScreen> {
         },
         child: Icon(Icons.add, color: Colors.white),
       ),
-      body: ListView.builder(
-        itemCount: contact.length,
-        itemBuilder: (context, index) {
-          final data = contact[index];
+      body: RefreshIndicator(
+        onRefresh: () async{
+          contact = await ContactStorage().index();
+          setState(() {
 
-          return Card(
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: Colors.green,
-                child: Text(
-                  data.Name[0],
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-              title: Text(data.Name),
-              subtitle: Text(data.phone),
-              trailing: IconButton(onPressed: () async{
-
-                await ContactStorage().delete(index);
-
-                // 2. Update the UI list and refresh
-                setState(() {
-                  contact.removeAt(index);
-                });
-              }, icon: Icon(Icons.delete)),
-            ),
-          );
+          });
         },
+        child: ListView.builder(
+          itemCount: contact.length,
+          itemBuilder: (context, index) {
+            final data = contact[index];
+
+            return Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: Colors.green,
+                  child: Text(
+                    data.Name[0],
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+                title: Text(data.Name),
+                subtitle: Text(data.phone),
+                trailing: IconButton(onPressed: () async{
+
+                  await ContactStorage().delete(index);
+
+                  // 2. Update the UI list and refresh
+                  setState(() {
+                    contact.removeAt(index);
+                  });
+                }, icon: Icon(Icons.delete)),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
