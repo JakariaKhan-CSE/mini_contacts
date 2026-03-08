@@ -17,12 +17,12 @@ class _ContactScreenState extends State<ContactScreen> {
     super.initState();
     loadData();
   }
-  Future<void> loadData()async{
+
+  Future<void> loadData() async {
     contact = await ContactStorage().index();
-    setState(() {
-      
-    });
+    setState(() {});
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,11 +38,9 @@ class _ContactScreenState extends State<ContactScreen> {
         child: Icon(Icons.add, color: Colors.white),
       ),
       body: RefreshIndicator(
-        onRefresh: () async{
+        onRefresh: () async {
           contact = await ContactStorage().index();
-          setState(() {
-
-          });
+          setState(() {});
         },
         child: ListView.builder(
           itemCount: contact.length,
@@ -54,21 +52,23 @@ class _ContactScreenState extends State<ContactScreen> {
                 leading: CircleAvatar(
                   backgroundColor: Colors.green,
                   child: Text(
-                    data.Name[0],
+                    data.Name[0].toUpperCase(),
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
                 title: Text(data.Name),
                 subtitle: Text(data.phone),
-                trailing: IconButton(onPressed: () async{
+                trailing: IconButton(
+                  onPressed: () async {
+                    await ContactStorage().delete(index);
 
-                  await ContactStorage().delete(index);
-
-                  // 2. Update the UI list and refresh
-                  setState(() {
-                    contact.removeAt(index);
-                  });
-                }, icon: Icon(Icons.delete)),
+                    // 2. Update the UI list and refresh
+                    setState(() {
+                      contact.removeAt(index);
+                    });
+                  },
+                  icon: Icon(Icons.delete),
+                ),
               ),
             );
           },
